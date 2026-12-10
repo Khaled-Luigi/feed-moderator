@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "فلتر الفيد — AI Moderator",
+  "version": "1.5.0",
+  "description": "بيقيّم بوستات الفيد ويدي رأيه في كل خبر برقم من ٠ لـ١٠٠ («التقييم: ٨٥٪ حقيقي») مع سبب قصير وأقوى مصدر حقيقي، وبس لما مصدر يعارض الخبر الرقم بينزل. مش حكم على الحقيقة.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://news.google.com/*",
+    "https://*.fbcdn.net/*",
+    "https://*.facebook.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://www.bing.com/*",
+    "https://*.wikipedia.org/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "فلتر الفيد — الإعدادات"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.facebook.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

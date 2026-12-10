@@ -1,0 +1,676 @@
+/* Post card: the face carries the source status, the 0-100 source-support number and
+   one strongest source. No post summary sits on the card. The full breakdown lives
+   behind «التفاصيل». Nothing here touches the post's own layout outside the card. */
+.fm-bar {
+  display: block;
+  width: auto;
+  max-width: calc(100% - 16px);
+  margin: 6px 8px 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f5f6f8;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.75;
+  box-sizing: border-box;
+  direction: rtl;
+  text-align: right;
+  color: #1c1e21;
+}
+.fm-bar * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.fm-bar [hidden] {
+  display: none !important;
+}
+.fm-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+.fm-line + .fm-line {
+  margin-top: 4px;
+}
+.fm-lbl {
+  flex: 0 0 auto;
+  margin-inline-end: 2px;
+  font-weight: 700;
+  color: #3c4043;
+}
+.fm-val {
+  flex: 1 1 10em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+.fm-ai-head {
+  font-weight: 700;
+}
+.fm-ai-signs {
+  color: #8a4b00;
+}
+.fm-ai-none {
+  color: #0b6b2f;
+}
+.fm-ai-unclear {
+  color: #4b5563;
+}
+.fm-clue {
+  color: #1c1e21;
+}
+.fm-clue::before {
+  content: " · ";
+  color: #80868b;
+}
+.fm-scope {
+  flex: 0 0 auto;
+  color: #5f6368;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.fm-sum {
+  color: #1c1e21;
+}
+.fm-line-step {
+  margin-top: 6px;
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid #b9bec6;
+  font-weight: 600;
+  color: #1c1e21;
+}
+.fm-line-meta {
+  color: #5f6368;
+  font-size: 11.5px;
+}
+.fm-claim-head {
+  font-weight: 700;
+}
+.fm-claim-sourced {
+  color: #0b6b2f;
+}
+.fm-claim-doubted {
+  color: #8a4b00;
+}
+.fm-claim-unsourced {
+  color: #4b5563;
+}
+.fm-claim-ev {
+  color: #1c1e21;
+}
+.fm-claim-ev::before {
+  content: " · ";
+  color: #80868b;
+}
+.fm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.fm-more,
+.fm-retry,
+.fm-check-now,
+.fm-hide {
+  min-height: 32px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #c9ccd1;
+  background: #fff;
+  color: #1c1e21;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fm-more:hover,
+.fm-retry:hover,
+.fm-check-now:hover,
+.fm-hide:hover {
+  background: #eef0f3;
+}
+.fm-more:focus-visible,
+.fm-retry:focus-visible,
+.fm-check-now:focus-visible,
+.fm-hide:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+/* Dim the post itself, never the card, so the two lines stay readable. */
+[role="article"].fm-dim > *:not(.fm-bar) {
+  opacity: 0.42;
+  filter: grayscale(0.7);
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+[role="article"].fm-dim:hover > *:not(.fm-bar) {
+  opacity: 1;
+  filter: none;
+}
+[role="article"].fm-hidden {
+  display: none !important;
+}
+
+/* The full breakdown panel */
+.fm-panel {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.fm-prow {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.fm-prow + .fm-prow {
+  margin-top: 4px;
+}
+.fm-pkey {
+  flex: 0 0 112px;
+  color: #5f6368;
+  font-weight: 700;
+}
+.fm-pval {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.fm-pflag .fm-pkey {
+  color: #96201f;
+}
+.fm-pnote {
+  margin-top: 8px;
+  color: #5f6368;
+  font-size: 11.5px;
+}
+
+/* Clean-feed mode and its undo toast */
+[role="article"].fm-clean-hidden {
+  display: none !important;
+}
+.fm-toast {
+  position: fixed;
+  inset-block-end: 18px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #1f2328;
+  color: #fff;
+  font: 700 13px/1.4 system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.fm-toast .fm-undo {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.fm-toast .fm-undo:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* A narrow feed (phone width): stack the label over the value so nothing clips. */
+@media (max-width: 460px) {
+  .fm-bar {
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  .fm-line {
+    display: block;
+  }
+  .fm-lbl {
+    display: block;
+    margin: 0 0 2px;
+    font-size: 12px;
+    color: #5f6368;
+  }
+  .fm-val {
+    display: block;
+  }
+  .fm-scope {
+    display: block;
+    margin-top: 2px;
+  }
+  .fm-prow {
+    display: block;
+  }
+  .fm-pkey {
+    display: block;
+    flex: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .fm-bar {
+    background: #24262b;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #e7e9ec;
+  }
+  .fm-lbl {
+    color: #cfd3d8;
+  }
+  .fm-ai-signs {
+    color: #f0b675;
+  }
+  .fm-ai-none {
+    color: #8fdcab;
+  }
+  .fm-ai-unclear {
+    color: #c3c8ce;
+  }
+  .fm-clue {
+    color: #e7e9ec;
+  }
+  .fm-scope,
+  .fm-line-meta,
+  .fm-pnote {
+    color: #b3b9c0;
+  }
+  .fm-line-step {
+    border-inline-start-color: #5b6169;
+    color: #e7e9ec;
+  }
+  .fm-claim-sourced {
+    color: #8fdcab;
+  }
+  .fm-claim-doubted {
+    color: #f0b675;
+  }
+  .fm-claim-unsourced,
+  .fm-claim-ev {
+    color: #e7e9ec;
+  }
+  .fm-more,
+  .fm-retry,
+  .fm-check-now,
+  .fm-hide {
+    background: #2f3238;
+    color: #e7e9ec;
+    border-color: #4b5057;
+  }
+  .fm-more:hover,
+  .fm-retry:hover,
+  .fm-check-now:hover,
+  .fm-hide:hover {
+    background: #3a3e45;
+  }
+  .fm-panel {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+  .fm-pkey {
+    color: #b3b9c0;
+  }
+  .fm-pflag .fm-pkey {
+    color: #f19a9a;
+  }
+}
+
+/* ---- sources: the check runs on its own after one opt-in in the settings --------
+   The face of the card carries the status, one short reason and one strongest source.
+   Everything below came from the API's grounding metadata: no model-written link can
+   appear here. */
+.fm-line-src {
+  align-items: baseline;
+}
+.fm-src-verdict {
+  flex: 1 1 12em;
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.fm-src-supports {
+  color: #0b6b2f;
+}
+.fm-src-contradicts {
+  color: #a11a1a;
+}
+.fm-src-mixed {
+  color: #8a4b00;
+}
+.fm-src-inconclusive,
+.fm-src-queued,
+.fm-src-loading,
+.fm-src-analysing,
+.fm-src-none {
+  color: #4b5563;
+}
+.fm-src-off,
+.fm-src-skipped,
+.fm-src-budget,
+.fm-src-error {
+  color: #6b7280;
+  font-weight: 600;
+}
+.fm-src-loading::after,
+.fm-src-analysing::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-start: 6px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: fm-spin 0.9s linear infinite;
+  vertical-align: -1px;
+}
+@keyframes fm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The 0-100 number on the face. It is source support, so it is labelled as such; and
+   when the evidence behind it is not there, the chip carries the words instead of a
+   number that would read as a truth probability. */
+.fm-src-score {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.04);
+  color: #1c1e21;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.fm-score-num {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.fm-score-cap {
+  font-style: normal;
+  font-size: 10.5px;
+  color: inherit;
+  opacity: 0.78;
+}
+.fm-score-strong {
+  background: #e8f5ec;
+  border-color: #b7ddc3;
+  color: #0b6b2f;
+}
+.fm-score-medium {
+  background: #eef4ff;
+  border-color: #c3d4f5;
+  color: #1f4fb0;
+}
+.fm-score-weak,
+.fm-score-very_weak {
+  background: #fff7e6;
+  border-color: #f0d9a8;
+  color: #8a4b00;
+}
+.fm-score-none {
+  background: #fdeaea;
+  border-color: #f0b8b8;
+  color: #a11a1a;
+}
+.fm-score-insufficient {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #4b5563;
+  font-weight: 700;
+}
+.fm-src-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-top: 2px;
+  padding-inline-start: 0;
+}
+.fm-src-answer {
+  flex: 1 1 14em;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #3c4043;
+  overflow-wrap: anywhere;
+}
+.fm-src-top {
+  flex: 0 1 auto;
+  max-width: 100%;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #1f4fb0;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.fm-line-warn {
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: #fff7e6;
+  border: 1px solid #f0d9a8;
+  color: #6b4b00;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.fm-warn {
+  overflow-wrap: anywhere;
+}
+.fm-support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+.fm-support-num {
+  font-size: 15px;
+  font-weight: 700;
+}
+.fm-support-badge {
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.fm-support-note,
+.fm-support-rule {
+  flex: 1 1 100%;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #5f6368;
+}
+.fm-support-strong .fm-support-num,
+.fm-support-strong .fm-support-badge {
+  color: #0b6b2f;
+}
+.fm-support-medium .fm-support-num,
+.fm-support-medium .fm-support-badge {
+  color: #7a5200;
+}
+.fm-support-weak .fm-support-num,
+.fm-support-weak .fm-support-badge,
+.fm-support-very_weak .fm-support-num,
+.fm-support-very_weak .fm-support-badge {
+  color: #8a4b00;
+}
+.fm-support-none .fm-support-num,
+.fm-support-none .fm-support-badge {
+  color: #a11a1a;
+}
+.fm-support-insufficient .fm-support-badge {
+  color: #4b5563;
+}
+.fm-src-group {
+  margin-top: 6px;
+}
+.fm-src-head {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+}
+.fm-src-support .fm-src-head {
+  color: #0b6b2f;
+}
+.fm-src-against .fm-src-head {
+  color: #a11a1a;
+}
+.fm-src-neutral .fm-src-head {
+  color: #4b5563;
+}
+.fm-src-list {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fm-src-item {
+  margin: 0 0 6px;
+}
+.fm-src-link {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 20px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  color: #1f4fb0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-decoration: underline;
+}
+.fm-src-domain {
+  display: block;
+  direction: ltr;
+  text-align: right;
+  font-size: 11px;
+  color: #6b7280;
+}
+.fm-src-note {
+  display: block;
+  font-size: 11.5px;
+  color: #3c4043;
+  overflow-wrap: anywhere;
+}
+.fm-src-foot {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #6b7280;
+}
+@media (max-width: 460px) {
+  .fm-support-num {
+    font-size: 14px;
+  }
+  .fm-src-sub {
+    display: block;
+  }
+  .fm-src-top {
+    display: inline-block;
+    margin-top: 2px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .fm-src-foot,
+  .fm-src-domain,
+  .fm-support-note,
+  .fm-support-rule {
+    color: #b3b9c0;
+  }
+  .fm-support {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  .fm-src-link,
+  .fm-src-top {
+    color: #8ab4ff;
+  }
+  .fm-src-answer {
+    color: #d7dbe0;
+  }
+  .fm-src-off,
+  .fm-src-skipped,
+  .fm-src-budget,
+  .fm-src-error {
+    color: #b3b9c0;
+  }
+  .fm-line-warn {
+    background: #3a2f14;
+    border-color: #6b5423;
+    color: #f0c987;
+  }
+  .fm-src-note {
+    color: #d7dbe0;
+  }
+  .fm-src-supports,
+  .fm-support-strong .fm-support-num,
+  .fm-support-strong .fm-support-badge,
+  .fm-src-support .fm-src-head {
+    color: #8fdcab;
+  }
+  .fm-src-contradicts,
+  .fm-support-none .fm-support-num,
+  .fm-support-none .fm-support-badge,
+  .fm-src-against .fm-src-head,
+  .fm-check-fail {
+    color: #f19a9a;
+  }
+  .fm-src-mixed,
+  .fm-support-medium .fm-support-num,
+  .fm-support-medium .fm-support-badge,
+  .fm-support-weak .fm-support-num,
+  .fm-support-weak .fm-support-badge,
+  .fm-support-very_weak .fm-support-num,
+  .fm-support-very_weak .fm-support-badge {
+    color: #f0b675;
+  }
+  .fm-src-inconclusive,
+  .fm-support-insufficient .fm-support-badge,
+  .fm-src-neutral .fm-src-head {
+    color: #c3c8ce;
+  }
+  /* The 0-100 chip on the face, in dark: translucent tints over the dark surface, so
+     the number stays readable and the band colour survives. */
+  .fm-src-score {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e7e9ec;
+  }
+  .fm-score-strong {
+    background: rgba(63, 185, 110, 0.18);
+    border-color: rgba(63, 185, 110, 0.45);
+    color: #8fdcab;
+  }
+  .fm-score-medium {
+    background: rgba(120, 160, 255, 0.18);
+    border-color: rgba(120, 160, 255, 0.45);
+    color: #a8c3ff;
+  }
+  .fm-score-weak,
+  .fm-score-very_weak {
+    background: rgba(240, 182, 117, 0.18);
+    border-color: rgba(240, 182, 117, 0.45);
+    color: #f0b675;
+  }
+  .fm-score-none {
+    background: rgba(240, 140, 140, 0.18);
+    border-color: rgba(240, 140, 140, 0.45);
+    color: #f19a9a;
+  }
+  .fm-score-insufficient {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #cfd3d8;
+  }
+}
