@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="فلتر الفيد إضافة كروم تعرض إشارات ومصادر تساعدك تقرأ ادعاءات الأخبار في فيسبوك بحذر."
+      data-i18n-content="page-description"
+    />
+    <meta name="theme-color" content="#10131b" />
+    <title>فلتر الفيد — إشارات ومصادر قبل ما تشارك</title>
+    <link rel="stylesheet" href="site.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" data-i18n="brand">فلتر الفيد</a>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English">
+        English
+      </button>
+    </header>
+
+    <main id="home">
+      <section class="hero section-wrap">
+        <p class="eyebrow" data-i18n="eyebrow">إضافة كروم لقراءة أهدى</p>
+        <h1 data-i18n="hero-title">شوف إشارات ومصادر الخبر قبل ما تشاركه.</h1>
+        <p class="hero-copy" data-i18n="hero-copy">
+          فلتر الفيد يضيف كارتًا إلى المنشورات التي يقرأها في فيد فيسبوك، مع أسباب واضحة ورابط مصدر عند توفره.
+        </p>
+        <a
+          class="button button-primary"
+          href="https://github.com/Khaled-Luigi/feed-moderator/releases/latest/download/feed-moderator.zip"
+          data-i18n="download"
+        >نزّل الإضافة</a>
+        <p class="button-note" data-i18n="download-note">ملف ZIP من أحدث إصدار منشور على GitHub.</p>
+      </section>
+
+      <section class="section-wrap" aria-labelledby="screenshots-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="screenshots-eyebrow">من داخل الإضافة</p>
+          <h2 id="screenshots-title" data-i18n="screenshots-title">شكل الكارت والتفاصيل</h2>
+        </div>
+        <div class="screenshots">
+          <figure class="screenshot-card">
+            <img src="../screenshots/v150-3-numbers.png" alt="واجهة الإصدار 1.5.0 بثلاثة أرقام" data-i18n-alt="alt-v150" loading="lazy" />
+            <div class="image-placeholder" hidden data-i18n="missing-v150">الصورة غير متوفرة بعد: v150-3-numbers.png</div>
+            <figcaption data-i18n="caption-v150">واجهة الإصدار 1.5.0</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="../screenshots/v14-card-sourced.png" alt="كارت يعرض مصدرًا للخبر" data-i18n-alt="alt-sourced" loading="lazy" />
+            <div class="image-placeholder" hidden data-i18n="missing-sourced">الصورة غير متوفرة</div>
+            <figcaption data-i18n="caption-sourced">كارت مع مصدر ظاهر</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="../screenshots/v14-620-details.png" alt="تفاصيل المنشورات في الفيد" data-i18n-alt="alt-details" loading="lazy" />
+            <div class="image-placeholder" hidden data-i18n="missing-details">الصورة غير متوفرة</div>
+            <figcaption data-i18n="caption-details">تفاصيل الكروت في الفيد</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-wrap" aria-labelledby="how-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="how-eyebrow">ببساطة</p>
+          <h2 id="how-title" data-i18n="how-title">إزاي بيشتغل؟</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="step-number" data-i18n="step-number-one">١</span><span data-i18n="step-one">يقرأ نص المنشور الظاهر في فيد فيسبوك.</span></li>
+          <li><span class="step-number" data-i18n="step-number-two">٢</span><span data-i18n="step-two">يحلل الإشارات، ويمكنه البحث عن مصادر عند تفعيل الميزة.</span></li>
+          <li><span class="step-number" data-i18n="step-number-three">٣</span><span data-i18n="step-three">يعرض ما وجد، وسببًا مختصرًا، ورابط المصدر إن توفر.</span></li>
+        </ol>
+      </section>
+
+      <section class="section-wrap" aria-labelledby="install-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="install-eyebrow">تثبيت يدوي</p>
+          <h2 id="install-title" data-i18n="install-title">ثبّت الإضافة في كروم</h2>
+        </div>
+        <ol class="install-list">
+          <li><span data-i18n="install-one">افتح</span> <code>chrome://extensions</code></li>
+          <li data-i18n="install-two">فعّل Developer mode.</li>
+          <li data-i18n="install-three">اضغط Load unpacked.</li>
+          <li data-i18n="install-four">اختر المجلد الذي يحتوي على manifest.json.</li>
+          <li data-i18n="install-five">ثبّت الإضافة من قائمة الإضافات (Pin).</li>
+        </ol>
+      </section>
+
+      <section class="section-wrap api-section" aria-labelledby="api-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="api-eyebrow">الإعداد الأول</p>
+          <h2 id="api-title" data-i18n="api-title">أضف مفتاح Gemini API</h2>
+        </div>
+        <ol class="install-list">
+          <li><span data-i18n="api-one">أنشئ مفتاحًا في</span> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>.</li>
+          <li data-i18n="api-two">افتح نافذة الإضافة ثم إعداداتها.</li>
+          <li data-i18n="api-three">الصق المفتاح واضغط حفظ، ثم جرّب المفتاح.</li>
+        </ol>
+        <p class="note" data-i18n="api-note">يُحفظ المفتاح محليًا في المتصفح، ويُرسل إلى Google عند طلب التقييم.</p>
+        <p class="note privacy-note" data-i18n="data-note">تحليل المنشور قد يرسل نصه وبياناته الظاهرة وصورته إلى Gemini. فحص المصادر منفصل ويرسل الادعاء وحده. فحص المصادر التلقائي لا يشمل المنشورات الخاصة أو الادعاءات الشخصية، لكن تقييم الإشارات الأساسي مسار مختلف.</p>
+      </section>
+
+      <section class="section-wrap limits-section" aria-labelledby="limits-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="limits-eyebrow">بلا مبالغة</p>
+          <h2 id="limits-title" data-i18n="limits-title">حدود مهمة</h2>
+        </div>
+        <ul class="limits-list">
+          <li data-i18n="limit-one">النتيجة تقدير آلي لإشارات ومصادر متاحة، وليست حكمًا على الحقيقة أو بديلًا للتحقق الصحفي.</li>
+          <li data-i18n="limit-two">عندما لا تكفي المصادر، لا يعرض الكارت درجة دعم رقمية؛ لا تعتبر غياب المصدر دليلًا على كذب الادعاء.</li>
+          <li data-i18n="limit-three">البحث باستخدام Google Search يتطلب حساب Gemini مفعّلًا عليه الدفع، وقد تنطبق حدود الاستخدام والتكلفة الخاصة بحسابك.</li>
+          <li data-i18n="limit-four">التحقق التلقائي من المصادر يتطلب دليلًا ظاهرًا أن المنشور عام ويرفض الادعاءات الشخصية أو الغامضة. تقييم الإشارات الأساسي مسار منفصل.</li>
+          <li data-i18n="limit-five">لم تُختبر الإضافة على فيد فيسبوك حقيقي مع تسجيل دخول في هذا الإصدار.</li>
+        </ul>
+      </section>
+
+      <section class="section-wrap" aria-labelledby="faq-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="faq-eyebrow">إجابات مباشرة</p>
+          <h2 id="faq-title" data-i18n="faq-title">أسئلة شائعة</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="faq-q1">هل الدرجة احتمال أن الخبر صحيح؟</summary>
+            <p data-i18n="faq-a1">لا. إن ظهرت درجة، فهي حساب لدعم المصادر التي عُثر عليها، وليست احتمالًا لصحة الخبر.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq-q2">أي خدمة تبحث عن المصادر؟</summary>
+            <p data-i18n="faq-a2">يستخدم التحقق Gemini مع Google Search grounding. لا يستخدم Bing أو ويكيبيديا في مسار التحقق الحالي.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq-q3">هل أحتاج إلى مفتاح API؟</summary>
+            <p data-i18n="faq-a3">نعم. أضف مفتاح Gemini في إعدادات الإضافة، واختبره قبل الاستخدام. البحث بالمصادر قد يتطلب تفعيل الدفع.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq-q4">هل يفحص المنشورات الخاصة أو منشورات الأصدقاء؟</summary>
+            <p data-i18n="faq-a4">الفحص التلقائي يشترط ظهور علامة واضحة على أن المنشور عام، ويتجنب المنشورات ذات الجمهور المحدود.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq-q5">هل تم التحقق من عمله على فيسبوك مباشرة؟</summary>
+            <p data-i18n="faq-a5">لم يُختبر هذا الإصدار على فيد حقيقي مع تسجيل دخول؛ سلوك فيسبوك قد يتغير.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq-q6">هل مفتاحي خاص؟</summary>
+            <p data-i18n="faq-a6">يُحفظ المفتاح على جهازك في تخزين الإضافة، لكنه يُرسل إلى Google لاستخدام Gemini. راجع سياسة Google قبل إدخاله.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p data-i18n="footer-note">مش حكم على الحقيقة؛ إشارات تساعدك تقرأ المصدر بنفسك.</p>
+      <nav aria-label="روابط المشروع" data-i18n-aria-label="footer-nav-label">
+        <a href="https://github.com/Khaled-Luigi/feed-moderator" data-i18n="github-link">المستودع على GitHub</a>
+        <a href="https://github.com/Khaled-Luigi/feed-moderator/blob/main/LICENSE" data-i18n="license-link">رخصة MIT</a>
+      </nav>
+    </footer>
+  </body>
+</html>
